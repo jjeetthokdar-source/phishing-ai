@@ -1,0 +1,161 @@
+/* ═══════════════════════════════════════════════════════════
+   SCAN HISTORY COMMAND CENTER — Premium SOC Theme
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Smart Insights Strip ────────────────────────────────── */
+.cmd-insights{display:flex;align-items:center;gap:14px;margin:48px auto 16px;max-width:960px;padding:12px 20px;background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.12);border-radius:12px;overflow:hidden;position:relative}
+.cmd-insights::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.03),transparent);animation:insightSweep 4s linear infinite}
+@keyframes insightSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cmd-insights-icon{font-size:1.2rem;flex-shrink:0}
+.cmd-insights-list{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;flex:1}
+.cmd-insights-list::-webkit-scrollbar{display:none}
+.insight-item{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.insight-item.danger{color:#ff3b5c}
+.insight-item.warn{color:#ffe040}
+.insight-item.info{color:var(--text-dim)}
+
+/* ── Analytics Dashboard ─────────────────────────────────── */
+.cmd-analytics{max-width:960px;margin:16px auto}
+.cmd-analytics-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.cmd-acard{position:relative;background:rgba(5,7,13,.7);backdrop-filter:blur(16px);border:1px solid rgba(0,212,255,.12);border-radius:14px;padding:18px 14px 14px;text-align:center;overflow:hidden;transition:all .3s}
+.cmd-acard:hover{border-color:rgba(0,212,255,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cmd-acard-icon{position:absolute;top:8px;right:10px;font-size:.9rem;opacity:.5}
+.cmd-acard-value{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.cmd-acard-label{font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+.cmd-acard-safe .cmd-acard-value{background:linear-gradient(135deg,#00e676,#69f0ae)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.cmd-acard-suspicious .cmd-acard-value{background:linear-gradient(135deg,#ffe040,#ffab00)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.cmd-acard-danger .cmd-acard-value{background:linear-gradient(135deg,#ff6b35,#ff3b5c)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.cmd-acard-critical .cmd-acard-value{background:linear-gradient(135deg,#ff1428,#d50000)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.cmd-acard-avg .cmd-acard-value{background:linear-gradient(135deg,#ffe040,#ff9100)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+
+/* ── Mini Charts ─────────────────────────────────────────── */
+.cmd-charts{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.cmd-chart-box{background:rgba(5,7,13,.7);backdrop-filter:blur(16px);border:1px solid rgba(0,212,255,.1);border-radius:14px;padding:14px 16px;position:relative}
+.cmd-chart-title{font-family:'Orbitron',sans-serif;font-size:.7rem;color:var(--cyan);letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.cmd-chart-box canvas{width:100%;height:140px;display:block}
+
+/* ── Command Center Terminal ─────────────────────────────── */
+.cmd-terminal{position:relative;margin:20px auto 60px;max-width:960px;background:#03060d;border:1px solid rgba(0,212,255,.25);border-radius:20px;overflow:hidden;box-shadow:0 0 40px rgba(0,212,255,.06),0 0 80px rgba(0,212,255,.03),0 20px 60px rgba(0,0,30,.5);animation:cmdGlow 4s ease-in-out infinite alternate}
+@keyframes cmdGlow{0%{box-shadow:0 0 40px rgba(0,212,255,.06),0 0 80px rgba(0,212,255,.03),0 20px 60px rgba(0,0,30,.5)}100%{box-shadow:0 0 50px rgba(0,212,255,.1),0 0 100px rgba(0,212,255,.05),0 20px 60px rgba(0,0,30,.5)}}
+
+.cmd-particles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cmd-scanline{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,212,255,.012) 2px,rgba(0,212,255,.012) 4px)}
+
+/* ── Terminal Header ─────────────────────────────────────── */
+.cmd-header{display:flex;align-items:center;gap:16px;padding:14px 20px;background:rgba(8,10,18,.95);border-bottom:1px solid rgba(0,212,255,.15);position:relative;z-index:2}
+.cmd-dots{display:flex;gap:7px;flex-shrink:0}
+.cmd-title-block{flex:1;display:flex;flex-direction:column}
+.cmd-title{font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;color:var(--cyan);letter-spacing:3px;text-shadow:0 0 10px rgba(0,212,255,.4)}
+.cmd-subtitle{font-size:.6rem;color:var(--text-dim);letter-spacing:1px;margin-top:2px;font-family:'JetBrains Mono',monospace}
+.cmd-status{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cmd-status-dot{width:8px;height:8px;border-radius:50%;background:#28c840;box-shadow:0 0 8px rgba(40,200,64,.6);animation:statusPulse 2s infinite}
+@keyframes statusPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.cmd-status-text{font-family:'Orbitron',sans-serif;font-size:.6rem;color:#28c840;letter-spacing:1px}
+.cmd-clock{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-dim);min-width:60px;text-align:right}
+
+/* ── Toolbar ─────────────────────────────────────────────── */
+.cmd-toolbar{padding:10px 16px;background:rgba(6,8,16,.9);border-bottom:1px solid rgba(0,212,255,.08);position:relative;z-index:2}
+.cmd-toolbar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmd-toolbar-row+.cmd-toolbar-row{margin-top:8px}
+.cmd-search-box{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);border:1px solid rgba(0,212,255,.1);border-radius:8px;padding:7px 12px;flex:1;min-width:200px;transition:border-color .3s,box-shadow .3s}
+.cmd-search-box:focus-within{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,212,255,.1)}
+.cmd-search-icon{color:var(--text-dim);font-size:1rem}
+.cmd-search-box input{background:0;border:0;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.8rem;outline:0;width:100%}
+.cmd-search-box input::placeholder{color:rgba(136,146,168,.4)}
+.cmd-select{background:rgba(0,0,0,.4);border:1px solid rgba(0,212,255,.1);border-radius:8px;padding:7px 12px;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.75rem;outline:0;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2300d4ff'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.cmd-select option{background:#0a0a1f;color:var(--text)}
+.cmd-btn{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);color:var(--text-dim);padding:7px 14px;border-radius:8px;font-size:.72rem;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .25s;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.cmd-btn:hover{border-color:rgba(0,212,255,.3);color:var(--cyan);background:rgba(0,212,255,.06)}
+.cmd-btn-clear{border-color:rgba(255,59,92,.2);color:#ff3b5c}
+.cmd-btn-clear:hover{background:rgba(255,59,92,.1);border-color:#ff3b5c;box-shadow:0 0 12px rgba(255,59,92,.15)}
+.cmd-export-group{display:flex;gap:4px}
+.cmd-filters{gap:6px}
+.cmd-filter{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.05);color:var(--text-dim);padding:5px 14px;border-radius:20px;font-size:.7rem;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:5px}
+.cmd-filter:hover{border-color:rgba(0,212,255,.25);color:var(--cyan)}
+.cmd-filter.active{background:rgba(0,212,255,.1);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,212,255,.08)}
+.cmd-filter-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* ── Terminal Body ───────────────────────────────────────── */
+.cmd-body{height:520px;overflow-y:auto;padding:16px 20px;scroll-behavior:smooth;position:relative;z-index:2}
+.cmd-body::-webkit-scrollbar{width:5px}
+.cmd-body::-webkit-scrollbar-track{background:rgba(3,6,13,.5)}
+.cmd-body::-webkit-scrollbar-thumb{background:rgba(0,212,255,.2);border-radius:3px}
+.cmd-body::-webkit-scrollbar-thumb:hover{background:rgba(0,212,255,.4)}
+.cmd-empty{padding:60px 20px;text-align:center}
+.cmd-empty-icon{font-size:3rem;margin-bottom:16px;opacity:.4;filter:grayscale(.5)}
+.cmd-empty-prompt{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text-dim);margin-bottom:8px}
+.cmd-empty-hint{font-size:.75rem;color:rgba(136,146,168,.4)}
+
+/* ── Terminal Entry ──────────────────────────────────────── */
+.cmd-entry{position:relative;margin-bottom:6px;padding:14px 16px;border-radius:10px;background:rgba(8,12,24,.55);border:1px solid rgba(255,255,255,.03);transition:all .3s;animation:cmdEntryIn .5s ease forwards}
+.cmd-entry:hover{background:rgba(12,18,36,.8);border-color:rgba(0,212,255,.1)}
+@keyframes cmdEntryIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+.cmd-entry.removing{animation:cmdEntryOut .4s ease forwards}
+@keyframes cmdEntryOut{to{opacity:0;transform:translateX(40px) scale(.95);height:0;padding:0;margin:0;overflow:hidden}}
+
+.entry-row-1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.entry-ts{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(136,146,168,.55);white-space:nowrap}
+.entry-url{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--cyan);word-break:break-all;text-shadow:0 0 6px rgba(0,212,255,.15);cursor:pointer}
+.entry-row-2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.entry-score{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--text-dim)}
+.entry-score strong{color:var(--text)}
+.entry-pipe{color:rgba(136,146,168,.25);font-size:.73rem}
+.entry-confidence{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(168,85,247,.7)}
+.entry-row-3{margin-top:2px}
+.entry-reason{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(136,146,168,.6);font-style:italic}
+
+/* Threat Level Badges — reuse existing styles */
+.entry-threat{font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;padding:2px 10px;border-radius:4px}
+
+/* ── Entry Actions ───────────────────────────────────────── */
+.entry-actions{position:absolute;top:10px;right:12px;display:flex;gap:4px;opacity:0;transition:opacity .25s;z-index:3}
+.cmd-entry:hover .entry-actions{opacity:1}
+.ea-btn{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.4);color:var(--text-dim);font-size:.72rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.ea-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.08)}
+.ea-btn.bookmarked{color:#ffe040;border-color:rgba(255,224,64,.3);background:rgba(255,224,64,.06)}
+.ea-btn.del:hover{border-color:#ff3b5c!important;color:#ff3b5c!important;background:rgba(255,59,92,.08)!important}
+
+/* ── Expandable Details ──────────────────────────────────── */
+.entry-expand{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease,opacity .3s;opacity:0;padding:0}
+.entry-expand.open{max-height:800px;opacity:1;padding:12px 0 4px;margin-top:10px;border-top:1px solid rgba(0,212,255,.06)}
+.ed-row{display:flex;gap:10px;padding:4px 0;font-family:'JetBrains Mono',monospace;font-size:.72rem;align-items:baseline}
+.ed-label{color:rgba(0,212,255,.55);min-width:110px;flex-shrink:0}
+.ed-val{color:var(--text-dim)}
+.ed-ok{color:#00e676!important}
+.ed-fail{color:#ff3b5c!important}
+.ed-rec{color:rgba(168,85,247,.75)!important;font-style:italic}
+.ed-findings{flex-direction:column;gap:4px}
+.ed-findings-list{list-style:none;padding:0;margin:4px 0 0}
+.ed-findings-list li{font-size:.7rem;color:var(--text-dim);padding:2px 0 2px 12px;border-left:2px solid rgba(0,212,255,.12);margin-bottom:2px}
+/* Notes */
+.ed-notes{margin-top:8px}
+.ed-notes-input{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(0,212,255,.08);border-radius:6px;padding:8px 10px;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.72rem;resize:vertical;min-height:40px;outline:0;transition:border-color .3s}
+.ed-notes-input:focus{border-color:var(--cyan)}
+.ed-notes-input::placeholder{color:rgba(136,146,168,.3)}
+
+/* ── Terminal Footer ─────────────────────────────────────── */
+.cmd-footer{display:flex;align-items:center;gap:8px;padding:10px 20px;border-top:1px solid rgba(0,212,255,.08);background:rgba(3,6,13,.95);position:relative;z-index:2}
+.cmd-prompt{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#28c840;text-shadow:0 0 6px rgba(40,200,64,.3)}
+.cmd-cursor{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);animation:cursorBlink 1s step-end infinite;margin-left:2px}
+.cmd-footer-info{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(136,146,168,.4)}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media(max-width:768px){
+  .cmd-analytics-cards{grid-template-columns:repeat(3,1fr)}
+  .cmd-charts{grid-template-columns:1fr}
+  .cmd-toolbar-row{flex-direction:column;align-items:stretch}
+  .cmd-search-box{min-width:unset}
+  .cmd-filters{flex-wrap:wrap}
+  .cmd-status{display:none}
+  .entry-actions{opacity:1;position:static;margin-top:8px;justify-content:flex-end}
+  .entry-row-1{flex-direction:column;gap:2px}
+  .ed-row{flex-direction:column;gap:2px}
+  .ed-label{min-width:unset}
+  .cmd-title{font-size:.65rem;letter-spacing:2px}
+}
+@media(max-width:480px){
+  .cmd-analytics-cards{grid-template-columns:repeat(2,1fr)}
+  .cmd-acard-value{font-size:1.2rem}
+  .cmd-header{padding:10px 14px}
+  .cmd-export-group{display:none}
+}

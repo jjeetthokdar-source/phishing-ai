@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield AI URL Scanner — Deep phishing and malware URL analysis">
+  <title>URL Scanner — CyberShield AI</title>
+  <link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-brand">🛡️ CyberShield AI</a>
+      <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/url-scan" class="active">URL Scanner</a>
+        <a href="/email-scan">Email Detection</a>
+        <a href="/training">Training</a>
+        <a href="/chatbot">AI Assistant</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>🔗 URL Threat Scanner</h1>
+      <p>Advanced 14-layer phishing &amp; malware detection with weighted risk scoring</p>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="url-input" placeholder="Enter URL to scan (e.g., https://example.com)">
+      <button class="btn btn-secondary" onclick="pasteUrl()">📋 Paste</button>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="scanUrl()">⚡ Initialize Threat Scan</button>
+      <button class="btn btn-secondary" onclick="downloadReport()">📄 Download PDF Report</button>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-panel" id="results-panel">
+      <div class="glass-card" style="text-align:center;">
+        <div id="verdict-badge" class="verdict-badge">—</div>
+        <div class="risk-meter-container">
+          <div class="risk-meter" id="risk-meter">
+            <span class="meter-value" id="meter-value">0%</span>
+          </div>
+          <p style="color:var(--text-dim);font-size:0.8rem;margin-top:8px;">Risk Score</p>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:16px;">📊 Scan Details</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span class="label">Confidence</span><div class="value" id="detail-confidence">—</div></div>
+          <div class="detail-item"><span class="label">Domain</span><div class="value" id="detail-domain">—</div></div>
+          <div class="detail-item"><span class="label">Domain Age</span><div class="value" id="detail-age">—</div></div>
+          <div class="detail-item"><span class="label">DNS Status</span><div class="value" id="detail-dns">—</div></div>
+          <div class="detail-item"><span class="label">SSL Status</span><div class="value" id="detail-ssl">—</div></div>
+          <div class="detail-item"><span class="label">HTTPS</span><div class="value" id="detail-https">—</div></div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:12px;">🔍 Findings</h3>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:12px;">💡 Recommendation</h3>
+        <p id="recommendation-text" style="font-size:0.9rem;color:var(--text-dim);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="scanner-ring"></div>
+    <p>Initializing Threat Scan...</p>
+  </div>
+
+  <!-- Back Button -->
+  <a href="/" class="back-btn" title="Back to Dashboard">⌂</a>
+
+  <footer class="footer">
+    <p>Powered by <span class="brand">CyberShield AI</span></p>
+  </footer>
+
+  <script src="/app/script.js"></script>
+</body>
+</html>

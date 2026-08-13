@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield AI Training Center — Interactive cybersecurity lessons and quizzes">
+  <title>Cyber Training Center — CyberShield AI</title>
+  <link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-brand">🛡️ CyberShield AI</a>
+      <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/url-scan">URL Scanner</a>
+        <a href="/email-scan">Email Detection</a>
+        <a href="/training" class="active">Training</a>
+        <a href="/chatbot">AI Assistant</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>🎓 Cyber Training Center</h1>
+      <p>Master cybersecurity fundamentals with interactive lessons and quizzes</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-bar-container fade-in">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">0/5 completed · Score: 0/0</div>
+      <button class="btn btn-secondary" style="margin-top:10px;font-size:0.8rem;padding:6px 14px;" onclick="resetProgress()">Reset Progress</button>
+    </div>
+
+    <!-- Training Modules -->
+    <div class="training-grid">
+      <div class="glass-card training-card fade-in">
+        <span class="card-icon">🎣</span>
+        <h3>Phishing Awareness</h3>
+        <p>Learn to recognize and avoid phishing attacks that target your personal information.</p>
+        <ul class="tips">
+          <li>Always verify sender email addresses carefully</li>
+          <li>Hover over links before clicking to check the actual URL</li>
+          <li>Be suspicious of urgent requests for personal data</li>
+          <li>Look for spelling errors and poor grammar in messages</li>
+          <li>Never download attachments from unknown senders</li>
+        </ul>
+      </div>
+
+      <div class="glass-card training-card fade-in">
+        <span class="card-icon">🔐</span>
+        <h3>Password Security</h3>
+        <p>Create and manage strong passwords to protect your accounts from unauthorized access.</p>
+        <ul class="tips">
+          <li>Use at least 12 characters with mixed types</li>
+          <li>Never reuse passwords across multiple accounts</li>
+          <li>Enable two-factor authentication (2FA) everywhere</li>
+          <li>Use a reputable password manager</li>
+          <li>Change passwords immediately if a breach is suspected</li>
+        </ul>
+      </div>
+
+      <div class="glass-card training-card fade-in">
+        <span class="card-icon">🎭</span>
+        <h3>Social Engineering</h3>
+        <p>Understand how attackers exploit human psychology to gain access to systems and data.</p>
+        <ul class="tips">
+          <li>Verify identity through official channels before sharing info</li>
+          <li>Be wary of unsolicited calls claiming to be IT support</li>
+          <li>Never share credentials over phone or email</li>
+          <li>Question unusual requests even from known contacts</li>
+          <li>Report suspicious contact attempts immediately</li>
+        </ul>
+      </div>
+
+      <div class="glass-card training-card fade-in">
+        <span class="card-icon">🌐</span>
+        <h3>Safe Browsing</h3>
+        <p>Practice safe browsing habits to avoid malware, trackers, and malicious websites.</p>
+        <ul class="tips">
+          <li>Always check for HTTPS and valid SSL certificates</li>
+          <li>Keep your browser and extensions updated</li>
+          <li>Avoid clicking on pop-ups and suspicious ads</li>
+          <li>Use ad-blockers and anti-tracking extensions</li>
+          <li>Be cautious when downloading files from the internet</li>
+        </ul>
+      </div>
+
+      <div class="glass-card training-card fade-in">
+        <span class="card-icon">📶</span>
+        <h3>Public Wi-Fi Safety</h3>
+        <p>Stay secure when using public wireless networks at cafes, airports, and hotels.</p>
+        <ul class="tips">
+          <li>Always use a VPN on public Wi-Fi networks</li>
+          <li>Avoid accessing banking or sensitive accounts on public networks</li>
+          <li>Disable auto-connect to open Wi-Fi networks</li>
+          <li>Turn off file sharing and AirDrop in public spaces</li>
+          <li>Verify the official network name with staff before connecting</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="quiz-section">
+      <div class="page-header" style="padding:30px 0 20px;">
+        <h1 style="font-size:1.5rem;">📝 Security Quiz</h1>
+        <p>Test your cybersecurity knowledge</p>
+      </div>
+
+      <div class="glass-card quiz-card fade-in">
+        <h4>Q1: What is the most common sign of a phishing email?</h4>
+        <button class="quiz-option" onclick="answerQuiz(this,'q1',false)">It comes from a known contact</button>
+        <button class="quiz-option" data-correct="true" onclick="answerQuiz(this,'q1',true)">Urgent request with a suspicious link</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q1',false)">It has a company logo</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q1',false)">It is sent during business hours</button>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="glass-card quiz-card fade-in">
+        <h4>Q2: What does HTTPS indicate about a website?</h4>
+        <button class="quiz-option" onclick="answerQuiz(this,'q2',false)">The website is government-approved</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q2',false)">The website has no viruses</button>
+        <button class="quiz-option" data-correct="true" onclick="answerQuiz(this,'q2',true)">The connection is encrypted</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q2',false)">The website loads faster</button>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="glass-card quiz-card fade-in">
+        <h4>Q3: Which password is the strongest?</h4>
+        <button class="quiz-option" onclick="answerQuiz(this,'q3',false)">password123</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q3',false)">MyName2024</button>
+        <button class="quiz-option" data-correct="true" onclick="answerQuiz(this,'q3',true)">Tr0ub4dor&3$kLm!9</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q3',false)">qwerty</button>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="glass-card quiz-card fade-in">
+        <h4>Q4: Why should you avoid public Wi-Fi for banking?</h4>
+        <button class="quiz-option" onclick="answerQuiz(this,'q4',false)">It's too slow</button>
+        <button class="quiz-option" data-correct="true" onclick="answerQuiz(this,'q4',true)">Attackers can intercept unencrypted data</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q4',false)">Banks don't allow it</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q4',false)">The Wi-Fi password is shared</button>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="glass-card quiz-card fade-in">
+        <h4>Q5: What is social engineering in cybersecurity?</h4>
+        <button class="quiz-option" onclick="answerQuiz(this,'q5',false)">Using social media for marketing</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q5',false)">Building software for social networks</button>
+        <button class="quiz-option" data-correct="true" onclick="answerQuiz(this,'q5',true)">Manipulating people into revealing confidential information</button>
+        <button class="quiz-option" onclick="answerQuiz(this,'q5',false)">Engineering safer social platforms</button>
+        <div class="quiz-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="/" class="back-btn" title="Back to Dashboard">⌂</a>
+
+  <footer class="footer">
+    <p>Powered by <span class="brand">CyberShield AI</span></p>
+  </footer>
+
+  <script src="/app/script.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', loadTrainingProgress);</script>
+</body>
+</html>

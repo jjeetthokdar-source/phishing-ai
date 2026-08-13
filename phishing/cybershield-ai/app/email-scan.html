@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield AI Email Detection — Verify email legitimacy and detect phishing">
+  <title>Email Detection — CyberShield AI</title>
+  <link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-brand">🛡️ CyberShield AI</a>
+      <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/url-scan">URL Scanner</a>
+        <a href="/email-scan" class="active">Email Detection</a>
+        <a href="/training">Training</a>
+        <a href="/chatbot">AI Assistant</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>📧 Email Address Analyzer</h1>
+      <p>Detect disposable, spoofed, and suspicious email addresses</p>
+    </div>
+
+    <div class="input-group">
+      <input type="email" id="email-input" placeholder="Enter email address (e.g., user@example.com)">
+      <button class="btn btn-primary" onclick="scanEmail()">⚡ Analyze Email</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-panel" id="email-results">
+      <div class="glass-card" style="text-align:center;">
+        <div id="email-status" class="email-status">—</div>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:16px;">📊 Analysis Details</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span class="label">Domain</span><div class="value" id="email-domain">—</div></div>
+          <div class="detail-item"><span class="label">MX Records</span><div class="value" id="email-mx">—</div></div>
+          <div class="detail-item"><span class="label">DNS Status</span><div class="value" id="email-dns">—</div></div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:12px;">🔍 Findings</h3>
+        <ul class="findings-list" id="email-findings"></ul>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <h3 style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:0.95rem;margin-bottom:12px;">💡 Recommendation</h3>
+        <p id="email-recommendation" style="font-size:0.9rem;color:var(--text-dim);"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="scanner-ring"></div>
+    <p>Analyzing Email Address...</p>
+  </div>
+
+  <a href="/" class="back-btn" title="Back to Dashboard">⌂</a>
+
+  <footer class="footer">
+    <p>Powered by <span class="brand">CyberShield AI</span></p>
+  </footer>
+
+  <script src="/app/script.js"></script>
+</body>
+</html>
